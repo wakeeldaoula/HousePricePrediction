@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>House Price Prediction</title>
+</head>
+<body>
+    <h1>House Price Prediction</h1>
+    <form id="predictForm">
+        <input type="number" id="area" name="area" placeholder="Area" required><br>
+        <input type="number" id="bedrooms" name="bedrooms" placeholder="Bedrooms" required><br>
+        <input type="number" id="stories" name="stories" placeholder="Stories" required><br>
+        <input type="number" id="mainroad" name="mainroad" placeholder="Mainroad (1 or 0)" required><br>
+        <input type="number" id="parkings" name="parkings" placeholder="Parkings" required><br>
+        <button type="submit">Predict Price</button>
+    </form>
+    <p id="result"></p>
+
+    <script>
+        document.getElementById("predictForm").addEventListener("submit", async function(e) {
+            e.preventDefault();
+
+            const data = {
+                area: parseFloat(document.getElementById("area").value),
+                bedrooms: parseInt(document.getElementById("bedrooms").value),
+                stories: parseInt(document.getElementById("stories").value),
+                mainroad: parseInt(document.getElementById("mainroad").value),
+                parkings: parseInt(document.getElementById("parkings").value)
+            };
+
+            const response = await fetch("http://127.0.0.1:8000/predict", {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify(data)
+            });
+
+            const result = await response.json();
+            document.getElementById("result").innerText = "Predicted Price: " + result.predicted_price;
+        });
+    </script>
+</body>
+</html>
